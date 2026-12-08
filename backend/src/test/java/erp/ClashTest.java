@@ -1,0 +1,3 @@
+package erp;
+import org.junit.jupiter.api.Test;import static org.junit.jupiter.api.Assertions.*;import java.time.LocalTime;
+class ClashTest {CourseSchedule s(String day,String start,String end){var s=new CourseSchedule();s.day=day;s.startTime=LocalTime.parse(start);s.endTime=LocalTime.parse(end);return s;}@Test void overlaps(){assertTrue(FacultyService.clash(s("MONDAY","09:00","10:00"),s("MONDAY","09:30","10:30")));}@Test void adjacent(){assertFalse(FacultyService.clash(s("MONDAY","09:00","10:00"),s("MONDAY","10:00","11:00")));}@Test void differentDays(){assertFalse(FacultyService.clash(s("MONDAY","09:00","10:00"),s("TUESDAY","09:00","10:00")));}}
